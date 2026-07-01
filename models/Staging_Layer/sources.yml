@@ -1,0 +1,76 @@
+version: 2
+
+sources:
+  - name: project_data
+    database: project_dbt
+    schema: project_data
+
+    tables:
+      - name: marketing_campaign
+        description: Raw marketing campaign data
+
+      - name: online_retail
+        description: Raw online retail transactions
+
+models:
+  - name: stg_orders
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+
+      - name: country
+        tests:
+        - accepted_values:
+           values:
+           - Australia
+           - Israel
+           - Sweden
+           - Bermuda
+           - Thailand
+           - Denmark
+           - Bahrain
+           - United Kingdom
+           - Switzerland
+           - Unspecified
+           - Lithuania
+           - Austria
+           - Belgium
+           - Japan
+           - Spain
+           - Hong Kong
+           - Korea
+           - Saudi Arabia
+           - USA
+           - Poland
+           - Singapore
+           - Lebanon
+           - Canada
+           - EIRE
+           - United Arab Emirates
+           - Iceland
+           - Channel Islands
+           - Cyprus
+           - RSA
+           - Nigeria
+           - West Indies
+           - Czech Republic
+           - Norway
+           - European Community
+           - Netherlands
+           - Italy
+           - Finland
+           - Brazil
+           - France
+           - Germany
+           - Malta
+           - Portugal
+           - Greece
+
+  - name: stg_Customers
+    columns:
+      - name: ID
+        tests:
+          - not_null
+          - Unique
+
